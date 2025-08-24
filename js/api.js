@@ -1,6 +1,9 @@
 class API {
     constructor() {
-        this.baseURL = 'http://localhost:3000/api';
+        // Use environment-based URL
+        this.baseURL = process.env.NODE_ENV === 'production' 
+            ? 'https://your-railway-app.railway.app/api'
+            : window.location.origin + '/api';
     }
 
     async request(endpoint, options = {}) {

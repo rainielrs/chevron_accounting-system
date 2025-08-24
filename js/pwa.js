@@ -1,5 +1,9 @@
 class PWAManager {
     constructor() {
+        this.isProduction = window.location.protocol === 'https:';
+        this.baseURL = this.isProduction 
+            ? 'https://your-railway-app.railway.app'
+            : window.location.origin;
         this.deferredPrompt = null;
         this.init();
     }
@@ -87,7 +91,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        const swUrl = '/sw.js';
+        navigator.serviceWorker.register(swUrl)
             .then((registration) => {
                 console.log('SW registered: ', registration);
             })
